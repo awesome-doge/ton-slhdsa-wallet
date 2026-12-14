@@ -1,0 +1,27 @@
+
+==== testnet run 3, 2026-12-05T14:46:36.807Z ====
+E 0QB0HLbYv_llxAakHwzVnag1lvmmmsq9K9rlY3Y0u5lVUyhi
+F 0QCoFThL9OCzO6HY6v4x3CuBTWAD4qG_IbUjexYYrcIRKrDV
+PASS  funding: the page's wallet pays 4.2 to E (checked against the balance before)
+PASS  E1  E deploys itself  | exit 0, action 0, skipped 0, sent 1, gas 905756, fee 0.066306362, seqno 0->1
+PASS  E2  (the test data) this entry is NOT the canonical encoding of the same payment
+PASS  E2a an amount in a non-shortest encoding (four bytes for a three-byte value) is re-encoded by the contract and sent: no failed action  | exit 0, action 0, skipped 0, sent 1, gas 856156, fee 0.061870496, seqno 1->2
+PASS  E2b its replay, sent after the node has moved on, makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external mes
+PASS  E3  an honest signature repacked one element per cell: accepted, then fails for gas or passes; in neither case is the order used up without its effect  | exit 0, action 0, skipped 0, sent 1, gas 970704, fee 0.0723065, seqno 2->3
+PASS  E4  proposing the current key is refused (118)  | exit 118, action 0, skipped 0, sent 0, gas 864179, fee 0.062370342, seqno 3->3
+PASS  E5  a key is proposed  | exit 0, action 0, skipped 0, sent 0, gas 841135, fee 0.060834075, seqno 3->4
+PASS  E6  the CURRENT key signing the confirmation is refused (123)  | exit 123, action 0, skipped 0, sent 0, gas 876371, fee 0.063166075, seqno 4->4
+PASS  E7  the proposed key confirms  | exit 0, action 0, skipped 0, sent 0, gas 874181, fee 0.063020075, seqno 4->5
+PASS  E8  the OLD key no longer moves funds (123)  | exit 123, action 0, skipped 0, sent 0, gas 880445, fee 0.063467542, seqno 5->5
+PASS  E9  a new ticket chain is installed  | exit 0, action 0, skipped 0, sent 0, gas 894980, fee 0.064428009, seqno 5->6
+PASS  E10 a ticket of the replaced chain, with a valid order, makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external mes
+PASS  E11 two orders racing for one ticket: exactly one transaction, one ticket, one sequence number  | pushes: taken / taken; paid 0.011; used 0->1
+PASS  E12 an order valid for 570 s (limit 600) is accepted  | exit 0, action 0, skipped 0, sent 1, gas 905550, fee 0.065162899, seqno 7->8
+PASS  E13 a failing message of 63272 bytes: one failed transaction costing less than the 0.2 floor  | exit 123, gas 871815, fee 0.094224209
+PASS  E14 two payments then everything left, bounceable, to an address with no contract: three messages, balance 0, and the sweep comes back  | returned 3.267591212; balance now 3.2676
+PASS  F1  at a balance of 0.2030 (floor 0.2 plus an import fee of about 0.0059): the wallet's own first message makes no transaction and costs nothing  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external mes
+PASS  F2  topped up by 0.03, the same wallet deploys itself and pays  | exit 0, action 0, skipped 0, sent 1, gas 864420, fee 0.063550095, seqno 0->1
+PASS  E19 sweep back to the page's wallet  | exit 0, action 0, skipped 0, sent 1, gas 905800, fee 0.06517743, seqno 11->12
+home balance now 6.5159
+
+20 passed, 0 failed

@@ -1,0 +1,33 @@
+{
+  "name": "ton-slhdsa-wallet",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A TON wallet contract authorised by SLH-DSA (FIPS 205) signatures instead of Ed25519. Research prototype with a command-line wallet.",
+  "scripts": {
+    "test": "node test/test.js",
+    "test:restricted": "node restricted/test.js",
+    "test:library": "node test/libtest.js",
+    "test:keys": "node test/keystest.js",
+    "test:keys-chain": "node test/keyschain.js",
+    "test:cli": "node test/clitest.js",
+    "test:boundary": "node test/boundary.js",
+    "test:shown": "node test/shown.js",
+    "test:figures": "node test/facts.js",
+    "mutants": "node test/mutants/mutants.js",
+    "mutants:check": "node test/mutants/mutants.js --check",
+    "wallet": "node cli/wallet.js"
+  },
+  "engines": {
+    "node": ">=25"
+  },
+  "dependencies": {
+    "@ton/core": "0.63.1",
+    "@ton/crypto": "3.3.0",
+    "@ton/sandbox": "0.44.0",
+    "@ton/tolk-js": "1.5.0"
+  },
+  "bin": {
+    "slhdsa-wallet": "cli/wallet.js"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+*.out
+*.log
+.DS_Store
+mechmut.prepass.json
+verify-out/
+slhdsa-wallet.json
+*.pending.json

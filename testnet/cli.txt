@@ -1,0 +1,47 @@
+The command-line wallet (cli/wallet.js) on testnet, 2026-12-15: a new wallet from 24 new words, funded with 2 GRAM,
+then deploy, send, renew, send, an amount over the balance (dry run), status. The outputs as printed.
+
+== deploy
+the order, as the library reads it: send messages (sequence number 0, hash 0fd5d020da92e096…)
+balance 2 GRAM; this order needs up to 0.116830945 GRAM (amounts 0 GRAM, fees at most 0.116830945 GRAM)
+signing (4 tries)…
+first transaction: exit 0, fee 0.061915517 GRAM (signature verified)
+second transaction: exit 0, action phase 0, messages sent 0, skipped 0, fee 0.000092001 GRAM
+sequence number now 1; balance 1.937937725 GRAM
+== send
+the order, as the library reads it: send messages (sequence number 1, hash 0f99440f17fe4d8b…)
+  0.3 GRAM to EQDXp4y5Nbm0KW07CMfQiCPALCGPtg9cWcRm_GjQYeKDB745 (bounceable), mode 3
+balance 1.937937725 GRAM; this order needs up to 0.416931213 GRAM (amounts 0.3 GRAM, fees at most 0.116931213 GRAM)
+signing (4 tries)…
+first transaction: exit 0, fee 0.057830097 GRAM (signature verified)
+second transaction: exit 0, action phase 0, messages sent 1, skipped 0, fee 0.000214089 GRAM
+sequence number now 2; balance 1.579760913 GRAM
+== renew
+the order, as the library reads it: install a new ticket chain (sequence number 2, hash 43525dcf110014fc…)
+balance 1.579760913 GRAM; this order needs up to 0.066666673 GRAM (amounts 0 GRAM, fees at most 0.066666673 GRAM)
+signing (4 tries)…
+first transaction: exit 0, fee 0.058839209 GRAM (signature verified)
+sequence number now 3; balance 1.520921704 GRAM
+== send after renew
+the order, as the library reads it: send messages (sequence number 3, hash 09e72fe8cfbccb59…)
+  1.2 GRAM to EQDXp4y5Nbm0KW07CMfQiCPALCGPtg9cWcRm_GjQYeKDB745 (bounceable), mode 3
+balance 1.520921704 GRAM; this order needs up to 1.316932279 GRAM (amounts 1.2 GRAM, fees at most 0.116932279 GRAM)
+signing (2 tries)…
+first transaction: exit 0, fee 0.060299609 GRAM (signature verified)
+second transaction: exit 0, action phase 0, messages sent 1, skipped 0, fee 0.000214089 GRAM
+sequence number now 4; balance 0.260275025 GRAM
+== dry run, too much
+the order, as the library reads it: send messages (sequence number 4, hash 690b2f639fffa7a3…)
+  5 GRAM to EQDXp4y5Nbm0KW07CMfQiCPALCGPtg9cWcRm_GjQYeKDB745 (bounceable), mode 3
+balance 0.260275025 GRAM; this order needs up to 5.116919479 GRAM (amounts 5 GRAM, fees at most 0.116919479 GRAM)
+stopped: the balance is too low for this order and the 0.1 GRAM kept for storage (give --allow-drain to go under it)
+== status
+network: testnet
+address: kQBqdtGaRMAfLPW5xpvVajHom5WajMqRIUz4W6-ZI_XfoTO1
+state: active; balance 0.260275025 GRAM
+sequence number 4; tickets used on this chain 1 of 4096
+  2026-12-15T08:37:31.000Z  its actions  exit 0, fee 0.000214089 GRAM
+  2026-12-15T08:37:31.000Z  order  exit 0, fee 0.060299609 GRAM
+  2026-12-15T08:37:06.000Z  order  exit 0, fee 0.058839209 GRAM
+  2026-12-15T08:36:37.000Z  its actions  exit 0, fee 0.000214089 GRAM
+  2026-12-15T08:36:37.000Z  order  exit 0, fee 0.057830097 GRAM

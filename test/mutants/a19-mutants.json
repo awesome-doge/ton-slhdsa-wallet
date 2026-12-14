@@ -1,0 +1,194 @@
+[
+ [
+  "V02",
+  "a balance of exactly need + the gas room is refused (> for >=)",
+  [
+   [
+    "assert (contract.getOriginalBalance() >= need + floorFee()) throw ERR_NEED;",
+    "assert (contract.getOriginalBalance() > need + floorFee()) throw ERR_NEED;"
+   ]
+  ]
+ ],
+ [
+  "V06",
+  "an unknown kind is refused (124) before the signature is verified",
+  [
+   [
+    "    assert (slhVerify(signer >> 128, signer & ((1 << 128) - 1), signedMessage(order), sigCell.beginParse())) throw ERR_SIGNATURE;\n",
+    "    assert ((kind <= 2) | (kind == 5) | (kind == 6)) throw ERR_KIND;\n    assert (slhVerify(signer >> 128, signer & ((1 << 128) - 1), signedMessage(order), sigCell.beginParse())) throw ERR_SIGNATURE;\n"
+   ]
+  ]
+ ],
+ [
+  "V08",
+  "proposing the current key is refused (118) before the signature is verified",
+  [
+   [
+    "    assert (slhVerify(signer >> 128, signer & ((1 << 128) - 1), signedMessage(order), sigCell.beginParse())) throw ERR_SIGNATURE;\n",
+    "    if (kind == 1) { assert (os.preloadUint(256) != rest.key) throw ERR_KEY_SAME; }\n    assert (slhVerify(signer >> 128, signer & ((1 << 128) - 1), signedMessage(order), sigCell.beginParse())) throw ERR_SIGNATURE;\n"
+   ]
+  ]
+ ],
+ [
+  "V09",
+  "an internal message without the ihr_disabled bit (not to the wallet) makes the list refused (130)",
+  [
+   [
+    "            ms.skipBits(3);                                 // ihr_disabled, bounce, bounced\n",
+    "            val fl = ms.loadUint(3);\n"
+   ],
+   [
+    "            assert (!((wc == myWorkchain) & (hash == myHash))) throw ERR_TO_SELF;\n",
+    "            assert (!((wc == myWorkchain) & (hash == myHash))) throw ERR_TO_SELF;\n            assert ((fl & 4) != 0) throw ERR_ACTIONS;\n"
+   ]
+  ]
+ ],
+ [
+  "V10",
+  "a destination outside workchains 0 and -1 makes the list refused (130) instead of being left to the node",
+  [
+   [
+    "            assert (!((wc == myWorkchain) & (hash == myHash))) throw ERR_TO_SELF;\n",
+    "            assert (!((wc == myWorkchain) & (hash == myHash))) throw ERR_TO_SELF;\n            assert ((wc == 0) | (wc == -1)) throw ERR_ACTIONS;\n"
+   ]
+  ]
+ ],
+ [
+  "V11",
+  "a send mode with +16 makes the list refused (130)",
+  [
+   [
+    "        assert ((cs.loadUint(8) & 32) == 0) throw ERR_DESTROY_MODE;\n",
+    "        val md = cs.loadUint(8);\n        assert ((md & 32) == 0) throw ERR_DESTROY_MODE;\n        assert ((md & 16) == 0) throw ERR_ACTIONS;\n"
+   ]
+  ]
+ ],
+ [
+  "V12",
+  "a send mode with +4 or +8 makes the list refused (130) instead of being left to the node",
+  [
+   [
+    "        assert ((cs.loadUint(8) & 32) == 0) throw ERR_DESTROY_MODE;\n",
+    "        val md = cs.loadUint(8);\n        assert ((md & 32) == 0) throw ERR_DESTROY_MODE;\n        assert ((md & 12) == 0) throw ERR_ACTIONS;\n"
+   ]
+  ]
+ ],
+ [
+  "V13",
+  "+32 is refused only together with +2 or +128 (modes 32, 33, 96, 97 pass)",
+  [
+   [
+    "        assert ((cs.loadUint(8) & 32) == 0) throw ERR_DESTROY_MODE;\n",
+    "        val md = cs.loadUint(8);\n        assert (((md & 32) == 0) | ((md & 130) == 0)) throw ERR_DESTROY_MODE;\n"
+   ]
+  ]
+ ],
+ [
+  "V15",
+  "a transfer order with data after its action list fails (9)",
+  [
+   [
+    "        sendRawMessage(m.endCell(), 3);\n",
+    "        sendRawMessage(m.endCell(), 3);\n        os.assertEnd();\n"
+   ]
+  ]
+ ],
+ [
+  "V16",
+  "an external message with bits after the ticket is refused before acceptance",
+  [
+   [
+    "    assert (sha1(beginCell().storeUint(ticket, 256)) == st.ticketHead) throw ERR_TICKET;\n",
+    "    assert (sha1(beginCell().storeUint(ticket, 256)) == st.ticketHead) throw ERR_TICKET;\n    assert (inMsgBody.remainingBitsCount() == 0) throw ERR_TICKET;\n"
+   ]
+  ]
+ ],
+ [
+  "V26",
+  "the balance floor is checked before the ticket (a wrong ticket below the floor gives 125)",
+  [
+   [
+    "    assert (sha1(beginCell().storeUint(ticket, 256)) == st.ticketHead) throw ERR_TICKET;\n",
+    ""
+   ],
+   [
+    "    assert (contract.getOriginalBalance() >= 3 * floorFee()) throw ERR_FLOOR;\n",
+    "    assert (contract.getOriginalBalance() >= 3 * floorFee()) throw ERR_FLOOR;\n    assert (sha1(beginCell().storeUint(ticket, 256)) == st.ticketHead) throw ERR_TICKET;\n"
+   ]
+  ]
+ ],
+ [
+  "V29",
+  "a new ticket chain whose head is the present head is refused (124)",
+  [
+   [
+    "        st.ticketHead = os.loadUint(256);\n",
+    "        val nh = os.loadUint(256);\n        assert (nh != st.ticketHead) throw ERR_KIND;\n        st.ticketHead = nh;\n"
+   ]
+  ]
+ ],
+ [
+  "V31",
+  "a carried order is refused (122) in the last 60 seconds of a ten-minute validity (540 for 600 on the internal entry)",
+  [
+   [
+    "    assert ((validUntil >= blockchain.now()) & (validUntil <= blockchain.now() + MAX_VALIDITY)) throw ERR_VALIDITY;\n",
+    "    assert ((validUntil >= blockchain.now()) & (validUntil <= blockchain.now() + (byExternal ? MAX_VALIDITY : 540))) throw ERR_VALIDITY;\n"
+   ]
+  ]
+ ],
+ [
+  "V33",
+  "a list of exactly 255 actions whose LAST walked message is a log message is refused (the count is checked before log messages too late: 254 + log)",
+  [
+   [
+    "        count += 1;\n        assert (count <= 255) throw ERR_ACTIONS;\n",
+    "        count += 1;\n        assert ((count <= 254) | ((count == 255) & (b0x == 0))) throw ERR_ACTIONS;\n"
+   ],
+   [
+    "        if (ms.loadUint(1) == 0) {                          // an internal message; anything else goes outside the chain\n",
+    "        val b0x = ms.loadUint(1);\n        if (b0x == 0) {                          // an internal message; anything else goes outside the chain\n"
+   ]
+  ]
+ ],
+ [
+  "V34",
+  "+32 is refused unless the mode has +1 without +2 (modes 33, 161, 177 pass; 161 is \"everything, and delete the account\")",
+  [
+   [
+    "        assert ((cs.loadUint(8) & 32) == 0) throw ERR_DESTROY_MODE;\n",
+    "        val md = cs.loadUint(8);\n        assert (((md & 32) == 0) | ((md & 3) == 1)) throw ERR_DESTROY_MODE;\n"
+   ]
+  ]
+ ],
+ [
+  "V41",
+  "a need below the hand-over value is refused on the external entry only",
+  [
+   [
+    "assert (need >= value) throw ERR_NEED;",
+    "assert (!byExternal | (need >= value)) throw ERR_NEED;"
+   ]
+  ]
+ ],
+ [
+  "W18",
+  "beside need the balance must hold nine tenths of the fee of 1,000,000 gas (documents: all of it)",
+  [
+   [
+    "assert (contract.getOriginalBalance() >= need + floorFee()) throw ERR_NEED;",
+    "assert (contract.getOriginalBalance() >= need + floorFee() * 9 / 10) throw ERR_NEED;"
+   ]
+  ]
+ ],
+ [
+  "W19",
+  "a balance of exactly need plus the fee of 1,000,000 gas is refused (> for >=)",
+  [
+   [
+    "assert (contract.getOriginalBalance() >= need + floorFee()) throw ERR_NEED;",
+    "assert (contract.getOriginalBalance() > need + floorFee()) throw ERR_NEED;"
+   ]
+  ]
+ ]
+]

@@ -1,0 +1,51 @@
+13:59:33 home balance 10.339117969
+
+==== testnet run 2, 2026-12-05T13:59:33.207Z ====
+C 0QCZkYO-CdKtldbhb-2JWR22Uek6lk-teCqigz6TJg_ndyDi
+D 0QDPhR5gzs63Q4oHXs1WFkDPlc_8FIno-09xoSEiljcbGjAA
+PASS  funding: the page's wallet pays 9.600 to C
+C balance 10.0950
+PASS  C1  C deploys itself and pays 2.5 to D  | exit 0, action 0, skipped 0, sent 1, gas 872670, fee 0.064101162, seqno 0->1
+PASS  R1  mode 66: exit 119, nothing sent, sequence number unchanged  | exit 119, action 0, skipped 0, sent 0, gas 856698, fee 0.061881741, seqno 1->1
+PASS  R2  mode 130 before the last entry: exit 119, nothing sent, sequence number unchanged  | exit 119, action 0, skipped 0, sent 0, gas 869309, fee 0.062749409, seqno 1->1
+PASS  R3  a library cell as the body: exit 119, nothing sent, sequence number unchanged  | exit 119, action 0, skipped 0, sent 0, gas 907120, fee 0.065267475, seqno 1->1
+PASS  R4  a destination in workchain 5: exit 119, nothing sent, sequence number unchanged  | exit 119, action 0, skipped 0, sent 0, gas 898382, fee 0.064659609, seqno 1->1
+PASS  R5  an expired order: exit 122, nothing sent, sequence number unchanged  | exit 122, action 0, skipped 0, sent 0, gas 2998, fee 0.004970538, seqno 1->1
+PASS  R6  an order valid for an hour: exit 122, nothing sent, sequence number unchanged  | exit 122, action 0, skipped 0, sent 0, gas 2998, fee 0.004970538, seqno 1->1
+PASS  R7  a correctly signed order for the next sequence number: exit 121, nothing sent, sequence number unchanged  | exit 121, action 0, skipped 0, sent 0, gas 2726, fee 0.004952404, seqno 1->1
+PASS  R8  a forged signature with a valid ticket: exit 123, nothing sent, sequence number unchanged  | exit 123, action 0, skipped 0, sent 0, gas 859682, fee 0.062083342, seqno 1->1
+PASS  R9  an unknown kind: exit 124, nothing sent, sequence number unchanged  | exit 124, action 0, skipped 0, sent 0, gas 885074, fee 0.063746275, seqno 1->1
+PASS  R10 new code by external message: exit 129, code unchanged  | exit 129, action 0, skipped 0, sent 0, gas 885218, fee 0.064825608, seqno 1->1
+PASS  R11 a payment larger than the balance: exit 126, nothing sent, sequence number unchanged  | exit 126, action 0, skipped 0, sent 0, gas 860217, fee 0.062121141, seqno 1->1
+PASS  R13 an order signed for mainnet: exit 123, nothing sent, sequence number unchanged  | exit 123, action 0, skipped 0, sent 0, gas 880271, fee 0.063455942, seqno 1->1
+PASS  R12 a valid order with a wrong ticket makes no transaction and costs nothing  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external mes
+PASS  T1  a new ticket chain is installed: count back to 0, new tag  | exit 0, action 0, skipped 0, sent 0, gas 841407, fee 0.060856476, seqno 1->2
+PASS  T2  the new chain works from its first ticket  | exit 0, action 0, skipped 0, sent 1, gas 905624, fee 0.06516783, seqno 2->3
+PASS  K1  a key is proposed  | exit 0, action 0, skipped 0, sent 0, gas 927978, fee 0.066623609, seqno 3->4
+PASS  K2  a forged confirmation is refused (123)  | exit 123, action 0, skipped 0, sent 0, gas 864204, fee 0.062354941, seqno 4->4
+PASS  K3  the proposal is withdrawn  | exit 0, action 0, skipped 0, sent 0, gas 865950, fee 0.062488408, seqno 4->5
+PASS  K4  the withdrawn key cannot confirm (127)  | exit 127, action 0, skipped 0, sent 0, gas 3262, fee 0.004958804, seqno 5->5
+PASS  F1  basechain destination, 40-cell body: sent, and the fee charged equals the estimate  | exit 0, action 0, skipped 0, sent 1, gas 868653, fee 0.064765311, seqno 5->6; charged 1613334, estimated 1613334
+PASS  F2  masterchain destination, same body: sent, and the fee charged equals the estimate at masterchain prices  | exit 0, action 0, skipped 0, sent 1, gas 864602, fee 0.144622911, seqno 6->7; charged 242000000, estimated 242000000
+PASS  F3  a body 400 cells deep: no failed action, the order is used up  | exit 0, action 0, skipped 0, sent 1, gas 856324, fee 0.066005592, seqno 7->8
+PASS  F3b its replay makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot send external message : duplicate message
+PASS  F4  a body 600 cells deep: the node does not make a transaction of it (messages are limited to depth 512)  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : external message is 
+PASS  F5  a stolen-ticket message of about 54 KB failing at the last step: one failed transaction, costing less than the 0.2 floor  | exit 123, action 0, skipped 0, sent 0, gas 880357, fee 0.088832081, seqno 8->8; message 52961 bytes
+PASS  M1  one order, four messages  | exit 0, action 0, skipped 0, sent 4, gas 926031, fee 0.066739764, seqno 8->9
+PASS  M2  a bounceable payment to an address with no contract comes back; the wallet takes the bounced message quietly  | returned 0.049933333, exit 0
+PASS  D1  D deploys itself  | exit 0, action 0, skipped 0, sent 1, gas 860219, fee 0.063270562, seqno 0->1
+PASS  X1  C carries D's signed transfer: D pays out, no ticket used  | D: exit 0, gas 904605, sent 1
+PASS  X2  the same order carried again is refused (121); D is unchanged  | D: exit 121
+PASS  X3  carried with too little value for the gas: D fails, the order is not used up  | D: exit -14, gas 449999
+PASS  X4  the same order carried properly then executes  | D: exit 0
+PASS  X5  a carried order with a forged signature is refused (123)  | D: exit 123
+PASS  X6  a deposit with a comment is kept (exit 0); a message with the order opcode but no order is refused and returned  | exit 9, exit 0
+PASS  L1  four sends sharing a 5,461-cell body (21,848 cells in all, limit 20,480): no failed action; what does not fit is skipped and counted; the order is used up  | exit 0, action 0, skipped 1, sent 3, gas 896738, fee 0.155908299, seqno 15->16; message 41061 bytes
+      on this node: 3 sent, 1 skipped, forwarding fees 126895203
+PASS  L1b its replay makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external mes
+PASS  D9  sweep back to the page's wallet  | exit 0, action 0, skipped 0, sent 1, gas 897372, fee 0.064615566, seqno 4->5
+PASS  C9  sweep back to the page's wallet  | exit 0, action 0, skipped 0, sent 1, gas 876857, fee 0.063247899, seqno 16->17
+gas of 19 successful external messages on testnet: 835759 .. 927978, median 872670
+home balance now 7.9368
+
+40 passed, 0 failed

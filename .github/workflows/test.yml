@@ -1,0 +1,26 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:restricted
+      - run: npm run test:library
+      - run: npm run test:keys
+      - run: npm run test:keys-chain
+      - run: npm run test:cli
+      - run: npm run test:figures
+      - run: npm run mutants:check

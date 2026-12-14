@@ -1,0 +1,26 @@
+
+==== testnet run 2026-12-05T13:51:21.356Z ====
+network: testnet, config 8 tail 000000000003ee7553e027
+A 0QBO6HQk_at72H8CiD-KqJv8e6gDOrpG2eZ4L2FKF_5LQ0JS
+B 0QBaTewXr6874ft08ZpSIm2lH5oz_w2poZ30JHIXI6sJqEOk
+home 0QDXp4y5Nbm0KW07CMfQiCPALCGPtg9cWcRm_GjQYeKDB1h2 balance 1.7721; small payments go to 0QCFLlBq1-rgQ7DAilGun_Z5GQRMMwJQOFmvg5b65D2eTfK0
+PASS  funding: the page's wallet pays 1.442 to A (an address with no contract yet)
+A balance 1.4420
+PASS  A1  first external message: deploys A and pays 0.58 to B  | exit 0, action 0, skipped 0, sent 1, gas 872706, fee 0.064103562, seqno 0->1
+PASS  A2  the same external message again makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external message rejected by transaction 4EE87424FDAB7BD87F028
+PASS  A3  an amount in a non-shortest encoding is re-encoded by the contract and sent: no failed action  | exit 0, action 0, skipped 0, sent 1, gas 905616, fee 0.0651673, seqno 1->2
+PASS  A3b its replay makes no transaction  | refused at once: LITE_SERVER_UNKNOWN: cannot apply external message to current state : inbound external message rejected by transaction 4EE87424FDAB7BD87F028
+PASS  A4  an unpayable send (need understated to 0) is skipped by the node: action 0, 1 skipped, the order is used up  | exit 0, action 0, skipped 1, sent 0, gas 843785, fee 0.061022478, seqno 2->3
+PASS  A4b its replay makes no transaction (nothing was rolled back)  | refused at once: LITE_SERVER_UNKNOWN: cannot send external message : duplicate message
+PASS  B1  B deploys itself and pays 0.01  | exit 0, action 0, skipped 0, sent 1, gas 881156, fee 0.064666362, seqno 0->1
+PASS  B2  a new key is proposed  | exit 0, action 0, skipped 0, sent 0, gas 890889, fee 0.064151008, seqno 1->2
+PASS  B4  a confirmation signed by the proposed key replaces the key  | exit 0, action 0, skipped 0, sent 0, gas 919906, fee 0.066068408, seqno 2->3
+PASS  B6  the new key works  | exit 0, action 0, skipped 0, sent 1, gas 918091, fee 0.065998963, seqno 3->4
+PASS  A5  A carries B's signed order for new code; B takes it by the internal entry: code replaced in place, same address  | exit 0, action 0, skipped 0, sent 1, gas 877055, fee 0.070934678, seqno 3->4; B seqno 4->5, version() = 2
+PASS  B7  B goes on working with the new code and the same key  | exit 0, action 0, skipped 0, sent 1, gas 860365, fee 0.062150563, seqno 5->6
+FAIL  A6  four sends sharing a 5,461-cell body (21,848 cells in all, limit 20,480): no failed action; what does not fit is skipped and counted; the order is used up  | node refused: LITE_SERVER_UNKNOWN: cannot apply external message to current state : external message too large, rejecting
+PASS  B9  sweep: everything left goes back to the page's wallet  | exit 0, action 0, skipped 0, sent 1, gas 905516, fee 0.065158497, seqno 6->7
+PASS  A9  sweep: everything left goes back to the page's wallet  | exit 0, action 0, skipped 0, sent 1, gas 876699, fee 0.063237367, seqno 4->5
+home balance now 0.8953
+
+15 passed, 1 failed
